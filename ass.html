@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            /* margin:0; */
+            /* padding: 0; */
+            text-transform: capitalize;
+        }
+
+        img {
+
+            width: 150px;
+            height: 150px;
+            margin: 20px;
+        }
+
+        h1 {
+            font-size: 3.7rem;
+        }
+
+        #plVspl {
+            display: none;
+        }
+
+        #plVsCom {
+            display: none;
+        }
+
+        body {
+            text-align: center;
+            background-color: rgb(33, 41, 60);
+            color: white;
+        }
+
+        .area {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-area {
+            width: 624px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+        }
+
+        .user-area div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .myDiv {
+            width: 624px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        label {
+            font-size: larger;
+        }
+
+        #markList {
+            display: flex;
+            ;
+            justify-content: space-around;
+            align-items: center;
+            gap: 43%;
+        }
+
+        h2 {
+            font-size: 30px;
+        }
+
+        .mode {
+            line-height: 40px;
+        }
+
+        #preview {
+            display: none;
+            border: 30px solid yellow;
+            background-color: white;
+            padding: 33px;
+            border-radius: 169px;
+            scale: 0.8;
+        }
+
+        #previewcomp {
+            display: none;
+            border: 30px solid yellow;
+            background-color: white;
+            padding: 33px;
+            border-radius: 169px;
+            scale: 0.8;
+        }
+
+        #preview1,
+        #pre {
+            display: none;
+            border: 30px solid skyblue;
+            background-color: white;
+            padding: 33px;
+            border-radius: 169px;
+            scale: 0.8;
+        }
+
+        button {
+            background-color: #FFA500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        span {
+            font-size: 40px;
+        }
+
+        button:hover {
+            background-color: #FF8C00;
+            
+        }
+
+        @keyframes flash {
+            0% {
+                filter: brightness(1);
+            }
+
+            50% {
+                filter: brightness(1.5);
+            }
+
+            100% {
+                filter: brightness(1);
+            }
+        }
+
+        img:active {
+            animation: press 0.2s ease, flash 0.2s ease;
+        }
+
+        @keyframes press {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        #result1 {
+            font-size: 60px;
+            font-weight: bold;
+            text-align: center;
+            color: #FFD700;
+            animation: winBounce 1s ease forwards, winGlow 1s ease-in-out infinite alternate;
+        }
+        @keyframes winBounce {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes winGlow {
+            0% {
+                text-shadow: 0 0 5px #FFD700;
+                color: #FFD700;
+            }
+
+            50% {
+                text-shadow: 0 0 20px #FFEA00, 0 0 30px #FFD700;
+                color: #FFEA00;
+            }
+
+            100% {
+                text-shadow: 0 0 5px #FFD700;
+                color: #FFD700;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>rock paper scissor</h1>
+    <div class="mode">
+        <h2>click the mode of the game</h2>
+        <input name="player" type="radio" id="plTopl" value="two">
+        <label for="player2">Player vs Player</label>
+        <input name="player" type="radio" id="plToCom" value="one">
+        <label for="compt">Player Vs Computer</label>
+        <br><br>
+        <button id="gameStart">Submit</button>
+    </div>
+    <div class="mode1">
+        <h3 id="modere"></h3>
+    </div>
+    <div id="markList">
+        <div>
+            <h2>Player mark:<span id="plaMark">0</span></h2>
+        </div>
+        <div>
+            <h2>opponent mark : <span id="compMark">0</span></h2>
+        </div>
+    </div>
+    <div id="plVspl">
+
+        <div class="area">
+            <div class="user-area">
+                <div>
+                    <div class="image rock">
+                        <img onclick="showImage('./images/icon-rock.svg');rock()" src="./images/hand_5.png" alt="Hand 1">
+                    </div>
+                    <div class="image paper">
+                        <img onclick="showImage('./images/icon-paper.svg');paper()" src="./images/hand_3.png" alt="Hand 2">
+                    </div>
+                    <div class="image scissor">
+                        <img onclick="showImage('./images/icon-scissors.svg');sci()" src="./images/hand_1.png" alt="Hand 3">
+                    </div>
+                    <div class="image lizard">
+                        <img onclick="showImage('./images/icon-lizard.svg');liz()" src="./images/hand_2.png" alt="Hand 4">
+                    </div>
+                    <div class="image spock">
+                        <img onclick="showImage('./images/icon-spock.svg');spock()" src="./images/hand_4.png" alt="Hand 5">
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="preview">
+                <img id="big" >
+            </div>
+
+            <div id="preview1">
+                <img id="big1">
+            </div>
+
+
+
+
+            <div class="myDiv">
+                <div class="image rock">
+                    <img onclick="showImage1('./images/icon-rock.svg');rock1()" src="./images/hand_5.png" alt="Hand 1">
+                </div>
+                <div class="image paper">
+                    <img onclick="showImage1('./images/icon-paper.svg');paper1()" src="./images/hand_3.png" alt="Hand 2">
+                </div>
+                <div class="image scissor">
+                    <img onclick="showImage1('./images/icon-scissors.svg');sci1()" src="./images/hand_1.png" alt="Hand 3">
+                </div>
+                <div class="image lizard">
+                    <img onclick="showImage1('./images/icon-lizard.svg');liz1()" src="./images/hand_2.png" alt="Hand 4">
+                </div>
+                <div class="image spock">
+                    <img onclick="showImage1('./images/icon-spock.svg');spock1()" src="./images/hand_4.png" alt="Hand 5">
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="plVsCom">
+
+        <div class="area">
+            <div class="user-area">
+                <div>
+                    <div class="image rock">
+                        <img onclick="showImage2('./images/icon-rock.svg');rock()" src="./images/hand_5.png" alt="Hand 1">
+                    </div>
+                    <div class="image paper">
+                        <img onclick="showImage2('./images/icon-paper.svg');paper()" src="./images/hand_3.png" alt="Hand 2">
+                    </div>
+                    <div class="image scissor">
+                        <img onclick="showImage2('./images/icon-scissors.svg');sci()" src="./images/hand_1.png" alt="Hand 3">
+                    </div>
+                    <div class="image lizard">
+                        <img onclick="showImage2('./images/icon-lizard.svg');liz()" src="./images/hand_2.png" alt="Hand 4">
+                    </div>
+                    <div class="image spock">
+                        <img onclick="showImage2('./images/icon-spock.svg');spock()" src="./images/hand_4.png" alt="Hand 5">
+                    </div>
+
+                </div>
+            </div>
+            <div id="previewcomp">
+                <img id="bigcomp" src="">
+            </div>
+            <div id="pre">
+                <img id="comp2" src="">
+
+            </div>
+            <div class="user-area">
+                <div>
+                    <div><img src="./images/hand_5.png"></div>
+                    <div><img src="./images/hand_3.png"></div>
+                    <div> <img src="./images/hand_1.png"></div>
+                    <div><img src="./images/hand_2.png"></div>
+                    <div><img src="./images/hand_4.png"></div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div>
+        <h1 id="result"></h1>
+        <h1 id="result1"></h1>
+
+    </div>
+    <script src="ass.js"></script>
+
+</body>
+
+</html>
